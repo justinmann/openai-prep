@@ -27,6 +27,11 @@ import { seoFor } from '../shared/seo';
 import { createHandlers, type DbSurface } from './handlers';
 import { ssrLoaders } from './ssrLoaders';
 
+// Owner alerts and the daily digest go to this address (ugly-app's
+// getAdminEmail reads ADMIN_EMAIL). ugly.bot no longer gives apps a user's
+// email, so the admin address is hard-coded here instead of looked up.
+process.env.ADMIN_EMAIL ??= 'justin.mann@gmail.com';
+
 // Same handler module as server/index.ts, so the two entries cannot drift. The
 // Worker has no long-lived app, so TypedDB comes from the request context.
 const getDb = (): DbSurface => {
