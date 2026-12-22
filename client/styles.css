@@ -231,7 +231,12 @@ a {
   flex-direction: column;
   height: 100%;
   box-sizing: border-box;
-  padding-top: var(--safe-area-inset-top);
+  padding: var(--safe-area-inset-top) var(--safe-area-inset-right)
+    var(--safe-area-inset-bottom) var(--safe-area-inset-left);
+  background: var(--panel);
+}
+.workspace .split {
+  background: var(--bg);
 }
 .topbar {
   display: flex;
@@ -292,7 +297,8 @@ a {
   padding: 10px 14px 0;
 }
 .pane-right {
-  overflow: hidden;
+  /* On a short screen the board and editor have minimum heights. */
+  overflow: auto;
 }
 .seg {
   display: flex;
@@ -519,7 +525,6 @@ a {
   border-top: 1px solid var(--line);
   background: var(--panel);
   flex-wrap: wrap;
-  padding-bottom: max(6px, var(--safe-area-inset-bottom));
 }
 
 /* design whiteboard + notes */
@@ -639,7 +644,7 @@ a {
 @media (max-width: 860px) {
   .split {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(220px, 40%) 1fr;
+    grid-template-rows: minmax(0, 40%) minmax(0, 1fr);
   }
   .pane-left {
     border-right: none;
@@ -1095,10 +1100,11 @@ h1.topbar-title {
   margin: 0;
 }
 .signin-gate {
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: safe center;
   gap: 10px;
   padding: 40px;
   max-width: 520px;

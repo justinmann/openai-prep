@@ -154,3 +154,16 @@ test('a drawn design with short notes gets AI feedback', async ({ page }) => {
   );
   expect(errors).toEqual([]);
 });
+
+test('the sign-in pane clears the phone home indicator', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 });
+  await page.goto(`/design/${Q}`);
+  await page.addStyleTag({
+    content: ':root { --safe-area-inset-bottom: 34px !important; }',
+  });
+  const gate = page.locator('[data-id="signin-gate"]');
+  await expect(gate).toBeVisible();
+  expect(
+    await gate.evaluate((el) => el.getBoundingClientRect().bottom),
+  ).toBeLessThanOrEqual(706);
+});
